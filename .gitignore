@@ -1,0 +1,15 @@
+# Real Jira/Anthropic credentials - never commit. Copy config.py.example to config.py.
+config.py
+
+# Python bytecode can contain secrets baked in from config.py
+__pycache__/
+*.pyc
+
+# Never publish: submission archives, call recordings, logs, local test files
+*.zip
+*.mp4
+*.log
+sync_test.txt
+bash_write_test.txt
+.DS_Store
+Thumbs.db
