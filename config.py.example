@@ -1,0 +1,42 @@
+# config.py.example
+#
+# Template for config.py - the file every DeliverAI 360 script that talks to
+# Jira (fetch_jira_data.py, upload_to_jira.py, and friends) imports its
+# credentials from.
+#
+# HOW TO USE THIS FILE:
+#   1. Copy it:      cp config.py.example config.py    (Windows: copy config.py.example config.py)
+#   2. Fill in your own real values below in the new config.py file.
+#   3. Never commit config.py - it's already listed in .gitignore. Only this
+#      .example file (with placeholder values) belongs in the repo.
+#
+# JIRA_EMAIL       - the email address of the Jira account these scripts
+#                    log in as (used for Basic Auth, together with the
+#                    token below).
+# JIRA_API_TOKEN   - a Jira API token (NOT your account password) created
+#                    at id.atlassian.com/manage-profile/security/api-tokens.
+#                    Combined with JIRA_EMAIL, this is how every script
+#                    proves who it is when it calls the Jira REST API.
+# JIRA_SITE        - your Jira Cloud site's hostname (the part before
+#                    "/rest/api/..." in API URLs), e.g. "yourteam.atlassian.net".
+# JIRA_PROJECT_KEY - the short project code shown in front of every issue
+#                    key in this project (e.g. "SCRUM" in "SCRUM-42").
+JIRA_EMAIL = "your-email@example.com"
+JIRA_API_TOKEN = "your-jira-api-token-here"
+JIRA_SITE = "yourteam.atlassian.net"
+JIRA_PROJECT_KEY = "SCRUM"
+
+# Optional. If this is set (and outbound network access to
+# api.anthropic.com is available), build_dashboard.py will use the real
+# Claude API to write genuinely AI-generated Sprint Summary / Risk Summary /
+# Recommendations text for every sprint (see generate_ai_narrative() in
+# llm_summary_engine.py).
+#
+# If this is left unset - or the API call fails for any reason (no
+# network, bad key, etc.) - the dashboard automatically falls back to
+# deterministic, rule-based text instead, computed straight from the same
+# numbers. Nothing breaks either way; only the source of the summary text
+# changes (the dashboard shows a small badge telling you which one you're
+# looking at). Requires `pip install anthropic`.
+# Uncomment and fill in to use it:
+# ANTHROPIC_API_KEY = "sk-ant-..."

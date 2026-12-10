@@ -1,0 +1,783 @@
+{
+  "source": "structured_store.json",
+  "project_key": "SCRUM",
+  "sprint": "Multiple Sprints (5)",
+  "summary": {
+    "stories_with_dependencies": 23,
+    "cascading_blocker_count": 5,
+    "unmet_dependency_count": 8,
+    "circular_dependency_count": 0,
+    "self_referential_dependency_count": 0,
+    "cross_module_dependency_count": 15,
+    "top_risk_score": 10
+  },
+  "cascading_blockers": [
+    {
+      "jira_key": "SCRUM-232",
+      "title": "Implement incremental sync for Jira changelog events",
+      "module": "Data Pipeline",
+      "priority": "Highest",
+      "blocks_count": 2,
+      "blocks": [
+        "SCRUM-235",
+        "SCRUM-276"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-232"
+    },
+    {
+      "jira_key": "SCRUM-233",
+      "title": "Prototype risk scoring for blocked issues across epics",
+      "module": "Backend",
+      "priority": "Highest",
+      "blocks_count": 2,
+      "blocks": [
+        "SCRUM-237",
+        "SCRUM-379"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-233"
+    },
+    {
+      "jira_key": "SCRUM-227",
+      "title": "Explore feasibility of syncing Jira Advanced Roadmaps data",
+      "module": "Data Pipeline",
+      "priority": "Highest",
+      "blocks_count": 1,
+      "blocks": [
+        "SCRUM-229"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-227"
+    },
+    {
+      "jira_key": "SCRUM-264",
+      "title": "Prototype test-impact-analysis model for regression selection",
+      "module": "QA",
+      "priority": "Highest",
+      "blocks_count": 1,
+      "blocks": [
+        "SCRUM-266"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-264"
+    },
+    {
+      "jira_key": "SCRUM-276",
+      "title": "Detect cross-team blocking dependencies automatically",
+      "module": "Backend",
+      "priority": "Highest",
+      "blocks_count": 1,
+      "blocks": [
+        "SCRUM-278"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-276"
+    }
+  ],
+  "unmet_dependencies": [
+    {
+      "jira_key": "SCRUM-229",
+      "title": "Investigate cross-project dependency graph modeling approach",
+      "module": "Backend",
+      "status": "To Do",
+      "unmet_dependencies": [
+        {
+          "jira_key": "SCRUM-227",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "jira_key": "SCRUM-235",
+      "title": "Add support for custom field mapping in sync configuration",
+      "module": "Data Pipeline",
+      "status": "In Progress",
+      "unmet_dependencies": [
+        {
+          "jira_key": "SCRUM-232",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "jira_key": "SCRUM-237",
+      "title": "Explore multi-model fallback strategy for LLM summary generation",
+      "module": "LLM Integration",
+      "status": "To Do",
+      "unmet_dependencies": [
+        {
+          "jira_key": "SCRUM-233",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "jira_key": "SCRUM-266",
+      "title": "Explore integration with historical test flakiness data",
+      "module": "QA",
+      "status": "To Do",
+      "unmet_dependencies": [
+        {
+          "jira_key": "SCRUM-264",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "jira_key": "SCRUM-275",
+      "title": "Design digest-style notification summary for daily standups",
+      "module": "Backend",
+      "status": "To Do",
+      "unmet_dependencies": [
+        {
+          "jira_key": "SCRUM-265",
+          "status": "To Do"
+        }
+      ]
+    },
+    {
+      "jira_key": "SCRUM-276",
+      "title": "Detect cross-team blocking dependencies automatically",
+      "module": "Backend",
+      "status": "Blocked",
+      "unmet_dependencies": [
+        {
+          "jira_key": "SCRUM-232",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "jira_key": "SCRUM-278",
+      "title": "Build risk score calculation for overdue epics",
+      "module": "Backend",
+      "status": "To Do",
+      "unmet_dependencies": [
+        {
+          "jira_key": "SCRUM-276",
+          "status": "Blocked"
+        }
+      ]
+    },
+    {
+      "jira_key": "SCRUM-466",
+      "title": "Improve dashboard load performance for large projects",
+      "module": "Dashboard",
+      "status": "To Do",
+      "unmet_dependencies": [
+        {
+          "jira_key": "SCRUM-393",
+          "status": "In Review"
+        }
+      ]
+    }
+  ],
+  "circular_dependencies": [],
+  "self_referential_dependencies": [],
+  "cross_module_dependencies": [
+    {
+      "jira_key": "SCRUM-225",
+      "module": "Backend",
+      "depends_on": "SCRUM-220",
+      "depends_on_module": "Data Pipeline",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-229",
+      "module": "Backend",
+      "depends_on": "SCRUM-227",
+      "depends_on_module": "Data Pipeline",
+      "depends_on_status": "Blocked"
+    },
+    {
+      "jira_key": "SCRUM-237",
+      "module": "LLM Integration",
+      "depends_on": "SCRUM-233",
+      "depends_on_module": "Backend",
+      "depends_on_status": "Blocked"
+    },
+    {
+      "jira_key": "SCRUM-242",
+      "module": "Data Pipeline",
+      "depends_on": "SCRUM-329",
+      "depends_on_module": "DevOps",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-275",
+      "module": "Backend",
+      "depends_on": "SCRUM-265",
+      "depends_on_module": "LLM Integration",
+      "depends_on_status": "To Do"
+    },
+    {
+      "jira_key": "SCRUM-276",
+      "module": "Backend",
+      "depends_on": "SCRUM-232",
+      "depends_on_module": "Data Pipeline",
+      "depends_on_status": "Blocked"
+    },
+    {
+      "jira_key": "SCRUM-281",
+      "module": "Dashboard",
+      "depends_on": "SCRUM-218",
+      "depends_on_module": "Data Pipeline",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-283",
+      "module": "Dashboard",
+      "depends_on": "SCRUM-223",
+      "depends_on_module": "Backend",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-286",
+      "module": "Dashboard",
+      "depends_on": "SCRUM-251",
+      "depends_on_module": "Backend",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-292",
+      "module": "Reporting",
+      "depends_on": "SCRUM-226",
+      "depends_on_module": "LLM Integration",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-310",
+      "module": "QA",
+      "depends_on": "SCRUM-322",
+      "depends_on_module": "DevOps",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-338",
+      "module": "Reporting",
+      "depends_on": "SCRUM-256",
+      "depends_on_module": "Backend",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-396",
+      "module": "Reporting",
+      "depends_on": "SCRUM-301",
+      "depends_on_module": "Backend",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-399",
+      "module": "Reporting",
+      "depends_on": "SCRUM-254",
+      "depends_on_module": "Backend",
+      "depends_on_status": "Done"
+    },
+    {
+      "jira_key": "SCRUM-466",
+      "module": "Dashboard",
+      "depends_on": "SCRUM-393",
+      "depends_on_module": "DevOps",
+      "depends_on_status": "In Review"
+    }
+  ],
+  "risk_scored_stories": [
+    {
+      "jira_key": "SCRUM-232",
+      "title": "Implement incremental sync for Jira changelog events",
+      "module": "Data Pipeline",
+      "priority": "Highest",
+      "status": "Blocked",
+      "risk_score": 10,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-235",
+        "SCRUM-276"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-232"
+    },
+    {
+      "jira_key": "SCRUM-276",
+      "title": "Detect cross-team blocking dependencies automatically",
+      "module": "Backend",
+      "priority": "Highest",
+      "status": "Blocked",
+      "risk_score": 10,
+      "depends_on": [
+        "SCRUM-232"
+      ],
+      "blocks": [
+        "SCRUM-278"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-276"
+    },
+    {
+      "jira_key": "SCRUM-227",
+      "title": "Explore feasibility of syncing Jira Advanced Roadmaps data",
+      "module": "Data Pipeline",
+      "priority": "Highest",
+      "status": "Blocked",
+      "risk_score": 8,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-229"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-227"
+    },
+    {
+      "jira_key": "SCRUM-233",
+      "title": "Prototype risk scoring for blocked issues across epics",
+      "module": "Backend",
+      "priority": "Highest",
+      "status": "Blocked",
+      "risk_score": 8,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-237",
+        "SCRUM-379"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-233"
+    },
+    {
+      "jira_key": "SCRUM-264",
+      "title": "Prototype test-impact-analysis model for regression selection",
+      "module": "QA",
+      "priority": "Highest",
+      "status": "Blocked",
+      "risk_score": 8,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-266"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-264"
+    },
+    {
+      "jira_key": "SCRUM-379",
+      "title": "Send Slack alert when risk score crosses critical threshold",
+      "module": "Backend",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 4,
+      "depends_on": [
+        "SCRUM-233"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-379"
+    },
+    {
+      "jira_key": "SCRUM-229",
+      "title": "Investigate cross-project dependency graph modeling approach",
+      "module": "Backend",
+      "priority": "Medium",
+      "status": "To Do",
+      "risk_score": 3,
+      "depends_on": [
+        "SCRUM-227"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-229"
+    },
+    {
+      "jira_key": "SCRUM-235",
+      "title": "Add support for custom field mapping in sync configuration",
+      "module": "Data Pipeline",
+      "priority": "Medium",
+      "status": "In Progress",
+      "risk_score": 3,
+      "depends_on": [
+        "SCRUM-232"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-235"
+    },
+    {
+      "jira_key": "SCRUM-265",
+      "title": "Generate daily sprint summary via LLM prompt pipeline",
+      "module": "LLM Integration",
+      "priority": "Medium",
+      "status": "To Do",
+      "risk_score": 3,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-275"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-265"
+    },
+    {
+      "jira_key": "SCRUM-278",
+      "title": "Build risk score calculation for overdue epics",
+      "module": "Backend",
+      "priority": "Medium",
+      "status": "To Do",
+      "risk_score": 3,
+      "depends_on": [
+        "SCRUM-276"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-278"
+    },
+    {
+      "jira_key": "SCRUM-292",
+      "title": "Design PDF export template for sprint retrospective reports",
+      "module": "Reporting",
+      "priority": "Low",
+      "status": "Blocked",
+      "risk_score": 3,
+      "depends_on": [
+        "SCRUM-226"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-292"
+    },
+    {
+      "jira_key": "SCRUM-393",
+      "title": "Reduce API response latency for issue sync endpoint",
+      "module": "DevOps",
+      "priority": "Medium",
+      "status": "In Review",
+      "risk_score": 3,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-466"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-393"
+    },
+    {
+      "jira_key": "SCRUM-399",
+      "title": "Support PDF export for executive summary dashboard",
+      "module": "Reporting",
+      "priority": "Low",
+      "status": "Blocked",
+      "risk_score": 3,
+      "depends_on": [
+        "SCRUM-254"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-399"
+    },
+    {
+      "jira_key": "SCRUM-466",
+      "title": "Improve dashboard load performance for large projects",
+      "module": "Dashboard",
+      "priority": "High",
+      "status": "To Do",
+      "risk_score": 3,
+      "depends_on": [
+        "SCRUM-393"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-466"
+    },
+    {
+      "jira_key": "SCRUM-217",
+      "title": "Implement OAuth2 connection flow for Jira Cloud sites",
+      "module": "Data Pipeline",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 2,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-218",
+        "SCRUM-228"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-217"
+    },
+    {
+      "jira_key": "SCRUM-218",
+      "title": "Build incremental sync job for sprint and issue data",
+      "module": "Data Pipeline",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 2,
+      "depends_on": [
+        "SCRUM-217"
+      ],
+      "blocks": [
+        "SCRUM-281"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-218"
+    },
+    {
+      "jira_key": "SCRUM-223",
+      "title": "Implement risk scoring algorithm for blocked and at-risk issues",
+      "module": "Backend",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 2,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-283"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-223"
+    },
+    {
+      "jira_key": "SCRUM-226",
+      "title": "Integrate LLM provider for sprint summary generation",
+      "module": "LLM Integration",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 2,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-292"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-226"
+    },
+    {
+      "jira_key": "SCRUM-237",
+      "title": "Explore multi-model fallback strategy for LLM summary generation",
+      "module": "LLM Integration",
+      "priority": "Low",
+      "status": "To Do",
+      "risk_score": 2,
+      "depends_on": [
+        "SCRUM-233"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-237"
+    },
+    {
+      "jira_key": "SCRUM-254",
+      "title": "Build readiness score API endpoint for release candidates",
+      "module": "Backend",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 2,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-399"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-254"
+    },
+    {
+      "jira_key": "SCRUM-266",
+      "title": "Explore integration with historical test flakiness data",
+      "module": "QA",
+      "priority": "Low",
+      "status": "To Do",
+      "risk_score": 2,
+      "depends_on": [
+        "SCRUM-264"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-266"
+    },
+    {
+      "jira_key": "SCRUM-281",
+      "title": "Build sprint burndown chart component",
+      "module": "Dashboard",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 2,
+      "depends_on": [
+        "SCRUM-218"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-281"
+    },
+    {
+      "jira_key": "SCRUM-301",
+      "title": "Add role-based access control for project admins",
+      "module": "Backend",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 2,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-396"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-301"
+    },
+    {
+      "jira_key": "SCRUM-322",
+      "title": "Set up CI pipeline for automated test runs on PR",
+      "module": "DevOps",
+      "priority": "High",
+      "status": "Done",
+      "risk_score": 2,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-310"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-322"
+    },
+    {
+      "jira_key": "SCRUM-396",
+      "title": "Implement custom report builder UI",
+      "module": "Reporting",
+      "priority": "High",
+      "status": "To Do",
+      "risk_score": 2,
+      "depends_on": [
+        "SCRUM-301"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-396"
+    },
+    {
+      "jira_key": "SCRUM-219",
+      "title": "Add webhook listener for real-time Jira issue updates",
+      "module": "Data Pipeline",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-246"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-219"
+    },
+    {
+      "jira_key": "SCRUM-220",
+      "title": "Create data normalization layer for cross-project field mapping",
+      "module": "Data Pipeline",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-225"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-220"
+    },
+    {
+      "jira_key": "SCRUM-224",
+      "title": "Add critical path detection across linked epics",
+      "module": "Backend",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-244"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-224"
+    },
+    {
+      "jira_key": "SCRUM-225",
+      "title": "Create risk heatmap data model for sprint dashboard",
+      "module": "Backend",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [
+        "SCRUM-220"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-225"
+    },
+    {
+      "jira_key": "SCRUM-228",
+      "title": "Add multi-project support to Jira sync",
+      "module": "Data Pipeline",
+      "priority": "Medium",
+      "status": "To Do",
+      "risk_score": 1,
+      "depends_on": [
+        "SCRUM-217"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-228"
+    },
+    {
+      "jira_key": "SCRUM-244",
+      "title": "Model cross-team dependency chains in risk graph",
+      "module": "Backend",
+      "priority": "Medium",
+      "status": "To Do",
+      "risk_score": 1,
+      "depends_on": [
+        "SCRUM-224"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-244"
+    },
+    {
+      "jira_key": "SCRUM-251",
+      "title": "Design deployment readiness scoring formula",
+      "module": "Backend",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-286"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-251"
+    },
+    {
+      "jira_key": "SCRUM-256",
+      "title": "Integrate test pass rate and open bug count into readiness score",
+      "module": "Backend",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [],
+      "blocks": [
+        "SCRUM-338"
+      ],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-256"
+    },
+    {
+      "jira_key": "SCRUM-275",
+      "title": "Design digest-style notification summary for daily standups",
+      "module": "Backend",
+      "priority": "Low",
+      "status": "To Do",
+      "risk_score": 1,
+      "depends_on": [
+        "SCRUM-265"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-275"
+    },
+    {
+      "jira_key": "SCRUM-283",
+      "title": "Implement risk heatmap visualization widget",
+      "module": "Dashboard",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [
+        "SCRUM-223"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-283"
+    },
+    {
+      "jira_key": "SCRUM-286",
+      "title": "Create release readiness gauge component",
+      "module": "Dashboard",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [
+        "SCRUM-251"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-286"
+    },
+    {
+      "jira_key": "SCRUM-310",
+      "title": "Integrate regression suggestions into PR comments",
+      "module": "QA",
+      "priority": "Medium",
+      "status": "To Do",
+      "risk_score": 1,
+      "depends_on": [
+        "SCRUM-322"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-310"
+    },
+    {
+      "jira_key": "SCRUM-338",
+      "title": "Implement PDF export for release readiness reports",
+      "module": "Reporting",
+      "priority": "Medium",
+      "status": "Done",
+      "risk_score": 1,
+      "depends_on": [
+        "SCRUM-256"
+      ],
+      "blocks": [],
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-338"
+    }
+  ]
+}

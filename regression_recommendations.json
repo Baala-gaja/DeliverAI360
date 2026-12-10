@@ -1,0 +1,544 @@
+{
+  "source": [
+    "structured_store.json",
+    "risk_report.json"
+  ],
+  "project_key": "SCRUM",
+  "sprint": "Multiple Sprints (5)",
+  "priority_test_order": [
+    "Backend",
+    "LLM Integration",
+    "Data Pipeline",
+    "DevOps",
+    "QA",
+    "Dashboard",
+    "Reporting"
+  ],
+  "modules": {
+    "Data Pipeline": {
+      "regression_priority": "High",
+      "score": 15,
+      "changed_story_count": 5,
+      "changed_stories": [
+        {
+          "jira_key": "SCRUM-217",
+          "title": "Implement OAuth2 connection flow for Jira Cloud sites",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-217"
+        },
+        {
+          "jira_key": "SCRUM-218",
+          "title": "Build incremental sync job for sprint and issue data",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-218"
+        },
+        {
+          "jira_key": "SCRUM-219",
+          "title": "Add webhook listener for real-time Jira issue updates",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-219"
+        },
+        {
+          "jira_key": "SCRUM-220",
+          "title": "Create data normalization layer for cross-project field mapping",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-220"
+        },
+        {
+          "jira_key": "SCRUM-221",
+          "title": "Implement rate-limit handling and retry logic for Jira REST API calls",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-221"
+        }
+      ],
+      "impacted_modules": [
+        "Backend",
+        "Dashboard"
+      ],
+      "reasoning": "5 story(ies) reached Done/In Review this sprint; 2 of those are Highest/High priority; changes here can ripple into 2 other module(s): Backend, Dashboard."
+    },
+    "Backend": {
+      "regression_priority": "High",
+      "score": 66,
+      "changed_story_count": 24,
+      "changed_stories": [
+        {
+          "jira_key": "SCRUM-222",
+          "title": "Build dependency graph extraction from issue links",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-222"
+        },
+        {
+          "jira_key": "SCRUM-223",
+          "title": "Implement risk scoring algorithm for blocked and at-risk issues",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-223"
+        },
+        {
+          "jira_key": "SCRUM-224",
+          "title": "Add critical path detection across linked epics",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-224"
+        },
+        {
+          "jira_key": "SCRUM-225",
+          "title": "Create risk heatmap data model for sprint dashboard",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-225"
+        },
+        {
+          "jira_key": "SCRUM-251",
+          "title": "Design deployment readiness scoring formula",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-251"
+        },
+        {
+          "jira_key": "SCRUM-253",
+          "title": "Build cross-team dependency graph resolver",
+          "priority": "High",
+          "status": "In Review",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-253"
+        },
+        {
+          "jira_key": "SCRUM-254",
+          "title": "Build readiness score API endpoint for release candidates",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-254"
+        },
+        {
+          "jira_key": "SCRUM-256",
+          "title": "Integrate test pass rate and open bug count into readiness score",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-256"
+        },
+        {
+          "jira_key": "SCRUM-257",
+          "title": "Detect circular dependencies across linked epics",
+          "priority": "High",
+          "status": "In Review",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-257"
+        },
+        {
+          "jira_key": "SCRUM-259",
+          "title": "Add historical readiness score trend tracking",
+          "priority": "Low",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-259"
+        },
+        {
+          "jira_key": "SCRUM-261",
+          "title": "Risk score recalculation trigger on issue status change",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-261"
+        },
+        {
+          "jira_key": "SCRUM-300",
+          "title": "Implement email and password login with JWT sessions",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-300"
+        },
+        {
+          "jira_key": "SCRUM-301",
+          "title": "Add role-based access control for project admins",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-301"
+        },
+        {
+          "jira_key": "SCRUM-303",
+          "title": "Integrate SSO login via Google Workspace",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-303"
+        },
+        {
+          "jira_key": "SCRUM-304",
+          "title": "Build session timeout and refresh token handling",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-304"
+        },
+        {
+          "jira_key": "SCRUM-316",
+          "title": "Build Slack integration for sprint alert notifications",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-316"
+        },
+        {
+          "jira_key": "SCRUM-318",
+          "title": "Implement email digest notifications for release readiness",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-318"
+        },
+        {
+          "jira_key": "SCRUM-320",
+          "title": "Add configurable notification preferences per user",
+          "priority": "Low",
+          "status": "Done",
+          "story_points": 2.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-320"
+        },
+        {
+          "jira_key": "SCRUM-341",
+          "title": "Integrate CI pipeline pass rate into readiness formula",
+          "priority": "High",
+          "status": "In Review",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-341"
+        },
+        {
+          "jira_key": "SCRUM-344",
+          "title": "Add readiness threshold override for hotfix releases",
+          "priority": "Medium",
+          "status": "In Review",
+          "story_points": 2.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-344"
+        },
+        {
+          "jira_key": "SCRUM-346",
+          "title": "Surface readiness score breakdown in release checklist",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-346"
+        },
+        {
+          "jira_key": "SCRUM-372",
+          "title": "Implement role-based access control for admin settings",
+          "priority": "Highest",
+          "status": "In Review",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-372"
+        },
+        {
+          "jira_key": "SCRUM-376",
+          "title": "Add SSO login support via Atlassian OAuth",
+          "priority": "High",
+          "status": "In Review",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-376"
+        },
+        {
+          "jira_key": "SCRUM-379",
+          "title": "Send Slack alert when risk score crosses critical threshold",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-379"
+        }
+      ],
+      "impacted_modules": [
+        "Dashboard",
+        "LLM Integration",
+        "Reporting"
+      ],
+      "reasoning": "24 story(ies) reached Done/In Review this sprint; 12 of those are Highest/High priority; changes here can ripple into 3 other module(s): Dashboard, LLM Integration, Reporting."
+    },
+    "LLM Integration": {
+      "regression_priority": "High",
+      "score": 16,
+      "changed_story_count": 6,
+      "changed_stories": [
+        {
+          "jira_key": "SCRUM-226",
+          "title": "Integrate LLM provider for sprint summary generation",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-226"
+        },
+        {
+          "jira_key": "SCRUM-230",
+          "title": "Build prompt templates for daily standup digest",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 2.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-230"
+        },
+        {
+          "jira_key": "SCRUM-234",
+          "title": "Implement summarization pipeline for closed sprint retrospectives",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-234"
+        },
+        {
+          "jira_key": "SCRUM-238",
+          "title": "Add token usage tracking and cost logging for LLM calls",
+          "priority": "Low",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-238"
+        },
+        {
+          "jira_key": "SCRUM-270",
+          "title": "Summarize stand-up notes into actionable blockers list",
+          "priority": "Medium",
+          "status": "In Review",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-270"
+        },
+        {
+          "jira_key": "SCRUM-272",
+          "title": "Reduce LLM token usage via context truncation strategy",
+          "priority": "High",
+          "status": "In Review",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-272"
+        }
+      ],
+      "impacted_modules": [
+        "Backend",
+        "Reporting"
+      ],
+      "reasoning": "6 story(ies) reached Done/In Review this sprint; 2 of those are Highest/High priority; changes here can ripple into 2 other module(s): Backend, Reporting."
+    },
+    "QA": {
+      "regression_priority": "High",
+      "score": 13,
+      "changed_story_count": 4,
+      "changed_stories": [
+        {
+          "jira_key": "SCRUM-247",
+          "title": "Build test case tagging model linked to code change areas",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-247"
+        },
+        {
+          "jira_key": "SCRUM-248",
+          "title": "Implement regression suggestion engine based on file diff history",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-248"
+        },
+        {
+          "jira_key": "SCRUM-288",
+          "title": "TESTPROBE Recommend regression test subset based on changed files",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-288"
+        },
+        {
+          "jira_key": "SCRUM-325",
+          "title": "Recommend regression test subset based on changed files",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-325"
+        }
+      ],
+      "impacted_modules": [],
+      "reasoning": "4 story(ies) reached Done/In Review this sprint; 3 of those are Highest/High priority."
+    },
+    "Dashboard": {
+      "regression_priority": "High",
+      "score": 13,
+      "changed_story_count": 7,
+      "changed_stories": [
+        {
+          "jira_key": "SCRUM-263",
+          "title": "Ship DeliverAI360 dashboard v1 to production",
+          "priority": "Highest",
+          "status": "Done",
+          "story_points": 8.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-263"
+        },
+        {
+          "jira_key": "SCRUM-281",
+          "title": "Build sprint burndown chart component",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-281"
+        },
+        {
+          "jira_key": "SCRUM-283",
+          "title": "Implement risk heatmap visualization widget",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-283"
+        },
+        {
+          "jira_key": "SCRUM-286",
+          "title": "Create release readiness gauge component",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-286"
+        },
+        {
+          "jira_key": "SCRUM-291",
+          "title": "Add dark mode support to dashboard shell",
+          "priority": "Low",
+          "status": "Done",
+          "story_points": 2.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-291"
+        },
+        {
+          "jira_key": "SCRUM-294",
+          "title": "Build filterable issue list view with sprint and epic filters",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-294"
+        },
+        {
+          "jira_key": "SCRUM-297",
+          "title": "Implement responsive layout for dashboard on tablet screens",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-297"
+        }
+      ],
+      "impacted_modules": [],
+      "reasoning": "7 story(ies) reached Done/In Review this sprint; 2 of those are Highest/High priority."
+    },
+    "DevOps": {
+      "regression_priority": "High",
+      "score": 15,
+      "changed_story_count": 6,
+      "changed_stories": [
+        {
+          "jira_key": "SCRUM-322",
+          "title": "Set up CI pipeline for automated test runs on PR",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-322"
+        },
+        {
+          "jira_key": "SCRUM-323",
+          "title": "Containerize backend services with Docker Compose",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-323"
+        },
+        {
+          "jira_key": "SCRUM-324",
+          "title": "Implement centralized structured logging across services",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-324"
+        },
+        {
+          "jira_key": "SCRUM-326",
+          "title": "Set up staging environment provisioning scripts",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-326"
+        },
+        {
+          "jira_key": "SCRUM-329",
+          "title": "Add health check and monitoring endpoints for backend services",
+          "priority": "Low",
+          "status": "Done",
+          "story_points": 2.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-329"
+        },
+        {
+          "jira_key": "SCRUM-393",
+          "title": "Reduce API response latency for issue sync endpoint",
+          "priority": "Medium",
+          "status": "In Review",
+          "story_points": 3.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-393"
+        }
+      ],
+      "impacted_modules": [
+        "Dashboard",
+        "Data Pipeline",
+        "QA"
+      ],
+      "reasoning": "6 story(ies) reached Done/In Review this sprint; 1 of those are Highest/High priority; changes here can ripple into 3 other module(s): Dashboard, Data Pipeline, QA."
+    },
+    "Reporting": {
+      "regression_priority": "Medium",
+      "score": 7,
+      "changed_story_count": 4,
+      "changed_stories": [
+        {
+          "jira_key": "SCRUM-334",
+          "title": "Build Excel export for sprint summary reports",
+          "priority": "High",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-334"
+        },
+        {
+          "jira_key": "SCRUM-338",
+          "title": "Implement PDF export for release readiness reports",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-338"
+        },
+        {
+          "jira_key": "SCRUM-395",
+          "title": "Add CSV export for sprint velocity report",
+          "priority": "Medium",
+          "status": "In Review",
+          "story_points": 2.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-395"
+        },
+        {
+          "jira_key": "SCRUM-397",
+          "title": "Build scheduled weekly release report email export",
+          "priority": "Medium",
+          "status": "Done",
+          "story_points": 5.0,
+          "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-397"
+        }
+      ],
+      "impacted_modules": [],
+      "reasoning": "4 story(ies) reached Done/In Review this sprint; 1 of those are Highest/High priority."
+    }
+  }
+}

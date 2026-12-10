@@ -1,0 +1,20 @@
+# DeliverAI 360 - Python dependencies
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# Everything below is required for the full pipeline (orchestrator.py) and
+# the AI Scrum Master Assistant chat server (assistant_server.py). All
+# scripts also use only the Python standard library beyond this list
+# (json, pathlib, argparse, subprocess, socket, datetime, collections, etc).
+
+requests>=2.31          # fetch_jira_data.py, upload_to_jira.py - calls the Jira REST API
+openpyxl>=3.1           # build_excel_report.py, structured_store_to_excel.py - Excel workbook generation
+flask>=3.0              # assistant_server.py - the local "Scrum AI Assistant" chat server
+
+# Optional. Only needed if you set ANTHROPIC_API_KEY in config.py to get
+# genuinely AI-generated (rather than rule-based) Sprint Summary / Risk
+# Summary / Recommendations text. Safe to skip entirely - everything falls
+# back to deterministic rule-based text if this isn't installed or the key
+# isn't set.
+# anthropic>=0.34

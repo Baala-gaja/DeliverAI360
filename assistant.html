@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DeliverAI 360 - AI Scrum Master Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --status-done:#34d399; --status-inprogress:#fbbf24; --status-blocked:#fb7185;
+    --accent1:#1d4ed8; --accent2:#16a34a; --bg:#f4f5f7; --card:#ffffff; --text:#15171c; --muted:#70747e; --border:#e4e5ea;
+    --sidebar-bg:#111318; --sidebar-text:#9a9ea8; --sidebar-hover:#1a1d24;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:'Space Grotesk',sans-serif; margin:0; background:var(--bg); color:var(--text); }
+  .app-shell { display:flex; align-items:stretch; height:100vh; }
+  .sidebar { width:216px; flex-shrink:0; background:var(--sidebar-bg); padding:24px 16px; display:flex; flex-direction:column; }
+  .sidebar .brand-name { font-size:16px; font-weight:700; color:#fff; }
+  .sidebar .brand-tag { font-size:10.5px; color:#7a7f8a; margin:2px 0 28px; }
+  .sidebar nav { display:flex; flex-direction:column; gap:4px; }
+  .sidebar nav a { display:block; font-size:13px; color:var(--sidebar-text); text-decoration:none; padding:10px 12px; border-radius:8px; font-weight:500; }
+  .sidebar nav a:hover { background:var(--sidebar-hover); color:#fff; }
+  .sidebar nav a.active { background:var(--accent1); color:#fff; }
+  .sidebar .foot { margin-top:auto; font-size:11px; color:#5b5f68; padding-top:20px; }
+  .page { flex:1; min-width:0; display:flex; flex-direction:column; height:100vh; }
+  header { background:var(--card); border-bottom:1px solid var(--border); padding:18px 28px; flex-shrink:0; }
+  header h1 { margin:0; font-size:20px; font-weight:700; color:var(--text); }
+  header p { margin:4px 0 0; font-size:12px; color:var(--muted); }
+  .header-row { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+  select, textarea, input { font-family:inherit; background:#fff; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 13px; font-size:13px; }
+  a.link-btn { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:8px; border:1px solid var(--border); font-size:13px; font-weight:600; background:#fff; color:var(--text); text-decoration:none; }
+  .source-badge { font-size:10.5px; padding:2px 9px; border-radius:20px; font-weight:700; margin-left:6px; vertical-align:middle; }
+  .source-badge.ai { background:var(--status-done); color:#0b1120; }
+  .source-badge.rule-based { background:var(--status-inprogress); color:#0b1120; }
+  .main { flex:1; display:flex; overflow:hidden; }
+  .quick-actions { width:230px; flex-shrink:0; border-right:1px solid var(--border); padding:18px 14px; overflow-y:auto; }
+  .quick-actions h3 { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 10px; }
+  .qa-btn { display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:10px 12px; font-size:12.5px; font-family:inherit; cursor:pointer; margin-bottom:8px; line-height:1.4; transition:border-color .12s, transform .12s; }
+  .qa-btn:hover { border-color:#c7c9d1; transform:translateY(-1px); }
+  .chat-col { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .messages { flex:1; overflow-y:auto; padding:24px 28px; display:flex; flex-direction:column; gap:16px; }
+  .msg { max-width:720px; padding:14px 18px; border-radius:14px; font-size:13.5px; line-height:1.65; white-space:pre-wrap; }
+  .msg.user { align-self:flex-end; background:#eef4ff; border:1px solid #cddcfb; }
+  .msg.assistant { align-self:flex-start; background:var(--card); border:1px solid var(--border); }
+  .msg.assistant.email { max-width:600px; }
+  .msg .meta { font-size:10.5px; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.04em; display:flex; align-items:center; gap:6px; }
+  .avatar { width:22px; height:22px; border-radius:50%; background:#eef4ff; border:1px solid #cddcfb; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .avatar svg { display:block; }
+  .header-avatar { width:36px; height:36px; }
+  .header-title-row { display:flex; align-items:center; gap:10px; }
+  .typing-row { display:flex; align-items:center; gap:8px; }
+  .msg .email-subject { font-weight:700; margin-bottom:8px; color:var(--text); }
+  .msg .email-actions { margin-top:12px; display:flex; gap:8px; }
+  .msg .email-actions button { font-family:inherit; font-size:11.5px; font-weight:600; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--accent1); padding:6px 12px; cursor:pointer; }
+  .empty-state { color:var(--muted); font-size:13px; text-align:center; margin-top:60px; }
+  .composer { flex-shrink:0; border-top:1px solid var(--border); padding:16px 28px; display:flex; gap:10px; }
+  .composer textarea { flex:1; resize:none; height:46px; }
+  .composer button { font-family:inherit; font-weight:700; font-size:13px; border:none; border-radius:8px; padding:0 22px; background:var(--accent1); color:#fff; cursor:pointer; }
+  .composer button:disabled { opacity:.5; cursor:default; }
+  .typing { display:inline-flex; gap:4px; }
+  .typing span { width:6px; height:6px; border-radius:50%; background:var(--muted); animation:blink 1.2s infinite ease-in-out; }
+  .typing span:nth-child(2) { animation-delay:.2s; } .typing span:nth-child(3) { animation-delay:.4s; }
+  @keyframes blink { 0%,80%,100%{opacity:.25;} 40%{opacity:1;} }
+  .followups { max-width:720px; align-self:flex-start; display:flex; flex-wrap:wrap; gap:8px; margin-top:-4px; }
+  .followup-chip { font-family:inherit; font-size:12px; background:#eafaf0; border:1px solid #bfe8cf; color:#146c34; border-radius:20px; padding:6px 13px; cursor:pointer; transition:border-color .12s, transform .12s; }
+  .followup-chip:hover { border-color:#16a34a; transform:translateY(-1px); }
+  .clear-btn { font-family:inherit; font-size:11px; background:none; border:1px solid var(--border); color:var(--muted); border-radius:8px; padding:5px 10px; cursor:pointer; }
+  .whatif-form { max-width:420px; align-self:flex-start; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+  .whatif-form .meta { font-size:10.5px; color:var(--muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:.04em; }
+  .whatif-form .row { display:flex; gap:8px; margin-bottom:10px; }
+  .whatif-form input, .whatif-form select { flex:1; }
+  .whatif-form button { width:100%; font-family:inherit; font-weight:700; font-size:13px; border:none; border-radius:10px; padding:10px; background:var(--accent1); color:#fff; cursor:pointer; }
+  .whatif-form button:disabled { opacity:.5; cursor:default; }
+  .whatif-result { max-width:620px; align-self:flex-start; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 20px; }
+  .whatif-compare { display:flex; align-items:center; gap:16px; margin:10px 0 14px; }
+  .whatif-box { flex:1; text-align:center; padding:12px; border-radius:10px; background:#fafafa; border:1px solid var(--border); }
+  .whatif-box .wf-label { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+  .whatif-box .wf-score { font-size:26px; font-weight:700; }
+  .whatif-box .wf-verdict { font-size:11.5px; margin-top:4px; font-weight:600; }
+  .whatif-arrow { font-size:20px; color:var(--muted); flex-shrink:0; }
+  .whatif-detail { font-size:12.5px; color:var(--muted); line-height:1.6; margin:4px 0; }
+  .whatif-detail strong { color:var(--text); }
+</style>
+</head>
+<body>
+<div class="app-shell"><div class="sidebar">
+  <div class="brand-name">DeliverAI 360</div>
+  <div class="brand-tag">AI Scrum Master</div>
+  <nav>
+    <a href="dashboard.html" target="_blank">Sprint Dashboard</a>
+    <a href="dashboard_details.html" target="_blank">Full Backlog</a>
+    <a href="formulas_methodology.html" target="_blank">Formulas &amp; Methodology</a>
+    <a class="active" href="/">Sam, AI Assistant</a>
+  </nav>
+  <div class="foot">DeliverAI 360</div>
+</div><div class="page">
+<header>
+  <div class="header-title-row">
+    <span class="avatar header-avatar" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 36 36">
+        <circle cx="18" cy="15" r="6" fill="var(--accent1)"/>
+        <circle cx="15.5" cy="15" r="1.1" fill="#0b1120"/>
+        <circle cx="20.5" cy="15" r="1.1" fill="#0b1120"/>
+        <path d="M9 27c1-4.5 5-7 9-7s8 2.5 9 7" fill="var(--accent2)"/>
+        <path d="M13 24.7l2 2 4-4.6" stroke="#0b1120" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <h1>Sam &mdash; AI Scrum Master Assistant</h1>
+  </div>
+  <p>Ask about sprint health, blockers, a specific story, or draft a status update - answers are grounded in the same numbers as the dashboard, never invented.</p>
+  <div class="header-row">
+    <select id="sprintSelect"></select>
+    <a class="link-btn" href="dashboard.html" target="_blank">&#8592; Dashboard</a>
+    <button class="qa-btn" id="clearChatBtn" style="width:auto;margin:0;padding:9px 14px;">Clear chat</button>
+    <span id="statusNote" style="font-size:11.5px;color:var(--muted);"></span>
+  </div>
+</header>
+<div class="main">
+  <div class="quick-actions">
+    <h3>Quick Questions</h3>
+    <button class="qa-btn" data-q="Summarize this sprint's overall health in a few sentences.">Summarize this sprint</button>
+    <button class="qa-btn" data-q="Why isn't this sprint ready? What's blocking readiness?">Why isn't this ready?</button>
+    <button class="qa-btn" data-q="What should I focus on today? Give me a short prioritized list.">What should I focus on today?</button>
+    <button class="qa-btn" data-q="Can we release tomorrow? Give a clear yes/no recommendation with reasons.">Can we release tomorrow?</button>
+    <button class="qa-btn" data-q="Which stories are blocked, and who or what are they waiting on?">Which stories are blocked?</button>
+    <button class="qa-btn" data-q="Which module has the highest risk right now, and why?">Highest-risk module?</button>
+    <button class="qa-btn" data-q="What changed or is most urgent since yesterday?">What's most urgent?</button>
+    <button class="qa-btn" id="draftEmailBtn">&#9993; Draft status update email</button>
+    <button class="qa-btn" id="whatIfBtn">&#128302; What-If Simulator</button>
+    <h3 style="margin-top:20px;">Tip</h3>
+    <p style="font-size:11.5px;color:var(--muted);line-height:1.6;">Mention a Jira key in your question (e.g. "Summarize SCRUM-125" or "Why is SCRUM-88 blocked?") to get a story-specific answer.</p>
+  </div>
+  <div class="chat-col">
+    <div class="messages" id="messages">
+      <div class="empty-state" id="emptyState">Ask a question, or pick a quick action on the left, to get started.</div>
+    </div>
+    <div class="composer">
+      <textarea id="input" placeholder="Ask about this sprint, a story, blockers, dependencies..."></textarea>
+      <button id="sendBtn">Ask</button>
+    </div>
+  </div>
+</div>
+</div></div>
+<script>
+const messagesEl = document.getElementById('messages');
+const emptyState = document.getElementById('emptyState');
+const sprintSel = document.getElementById('sprintSelect');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('sendBtn');
+const statusNote = document.getElementById('statusNote');
+const clearChatBtn = document.getElementById('clearChatBtn');
+
+// Plain {role, content} turns only - no JSON data blobs client-side either,
+// mirrors ai_assistant_engine.MAX_HISTORY_MESSAGES server-side cap. Reset
+// whenever the sprint changes or "Clear chat" is clicked, since history from
+// a different sprint would just confuse follow-up questions like "the second one".
+let conversationHistory = [];
+
+function addUserMessage(text) {
+  emptyState.style.display = 'none';
+  const el = document.createElement('div');
+  el.className = 'msg user';
+  el.textContent = text;
+  messagesEl.appendChild(el);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function removeFollowupChips() {
+  document.querySelectorAll('.followups').forEach(el => el.remove());
+}
+
+function addFollowupChips(followups) {
+  if (!followups || !followups.length) return;
+  // Only one live set of chips at a time - clicking an older chip after a
+  // newer answer has arrived would be asking about stale context.
+  removeFollowupChips();
+  const wrap = document.createElement('div');
+  wrap.className = 'followups';
+  followups.forEach(q => {
+    const chip = document.createElement('button');
+    chip.className = 'followup-chip';
+    chip.textContent = q;
+    chip.onclick = () => ask(q);
+    wrap.appendChild(chip);
+  });
+  messagesEl.appendChild(wrap);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+const AVATAR_SVG = `<span class="avatar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 36 36">
+  <circle cx="18" cy="15" r="6" fill="var(--accent1)"/>
+  <circle cx="15.5" cy="15" r="1.1" fill="#0b1120"/>
+  <circle cx="20.5" cy="15" r="1.1" fill="#0b1120"/>
+  <path d="M9 27c1-4.5 5-7 9-7s8 2.5 9 7" fill="var(--accent2)"/>
+  <path d="M13 24.7l2 2 4-4.6" stroke="#0b1120" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>`;
+
+function addAssistantMessage(text, source, followups) {
+  const el = document.createElement('div');
+  el.className = 'msg assistant';
+  el.innerHTML = `<div class="meta">${AVATAR_SVG}Sam <span class="source-badge ${source === 'ai' ? 'ai' : 'rule-based'}">${source === 'ai' ? 'AI-generated' : 'Rule-based (no AI key/network)'}</span></div>`;
+  const body = document.createElement('div');
+  body.textContent = text;
+  el.appendChild(body);
+  messagesEl.appendChild(el);
+  addFollowupChips(followups);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return el;
+}
+
+function addTypingIndicator() {
+  emptyState.style.display = 'none';
+  const el = document.createElement('div');
+  el.className = 'msg assistant';
+  el.innerHTML = `<div class="typing-row">${AVATAR_SVG}<div class="typing"><span></span><span></span><span></span></div></div>`;
+  messagesEl.appendChild(el);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return el;
+}
+
+async function loadSprints() {
+  try {
+    const res = await fetch('/api/sprints');
+    const data = await res.json();
+    sprintSel.innerHTML = data.sprints.map(s => `<option value="${s}">${s}</option>`).join('');
+    sprintSel.value = data.default;
+    statusNote.textContent = '';
+  } catch (e) {
+    statusNote.textContent = 'Could not reach the assistant server - run "python assistant_server.py" and open http://127.0.0.1:5050';
+  }
+}
+
+async function ask(question) {
+  if (!question.trim()) return;
+  removeFollowupChips();
+  addUserMessage(question);
+  input.value = '';
+  sendBtn.disabled = true;
+  const typingEl = addTypingIndicator();
+  try {
+    const res = await fetch('/api/ask', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question, sprint: sprintSel.value, history: conversationHistory}),
+    });
+    const data = await res.json();
+    typingEl.remove();
+    if (data.error) { addAssistantMessage('Error: ' + data.error, 'rule-based'); }
+    else {
+      addAssistantMessage(data.answer, data.source, data.followups);
+      // Only real conversational turns go into history - never the raw
+      // sprint/story JSON, matching ai_assistant_engine.ask_question()'s
+      // "prior turns are plain text only" design.
+      conversationHistory.push({role: 'user', content: question});
+      conversationHistory.push({role: 'assistant', content: data.answer});
+    }
+  } catch (e) {
+    typingEl.remove();
+    addAssistantMessage('Could not reach the assistant server. Make sure "python assistant_server.py" is running.', 'rule-based');
+  } finally {
+    sendBtn.disabled = false;
+  }
+}
+
+function clearChat() {
+  conversationHistory = [];
+  messagesEl.innerHTML = '';
+  messagesEl.appendChild(emptyState);
+  emptyState.style.display = 'block';
+}
+
+async function draftEmail() {
+  emptyState.style.display = 'none';
+  const typingEl = addTypingIndicator();
+  try {
+    const res = await fetch('/api/draft_email', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({sprint: sprintSel.value}),
+    });
+    const data = await res.json();
+    typingEl.remove();
+    const el = document.createElement('div');
+    el.className = 'msg assistant email';
+    el.innerHTML = `<div class="meta">${AVATAR_SVG}Sam &middot; draft email, review before sending <span class="source-badge ${data.source === 'ai' ? 'ai' : 'rule-based'}">${data.source === 'ai' ? 'AI-generated' : 'Rule-based (no AI key/network)'}</span></div>` +
+      `<div class="email-subject">Subject: ${data.subject || ''}</div>`;
+    const body = document.createElement('div');
+    body.textContent = data.body || '';
+    el.appendChild(body);
+    const actions = document.createElement('div');
+    actions.className = 'email-actions';
+    const copyBtn = document.createElement('button');
+    copyBtn.textContent = 'Copy to clipboard';
+    copyBtn.onclick = () => {
+      navigator.clipboard.writeText(`Subject: ${data.subject}\n\n${data.body}`);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => copyBtn.textContent = 'Copy to clipboard', 1500);
+    };
+    actions.appendChild(copyBtn);
+    el.appendChild(actions);
+    messagesEl.appendChild(el);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  } catch (e) {
+    typingEl.remove();
+    addAssistantMessage('Could not reach the assistant server. Make sure "python assistant_server.py" is running.', 'rule-based');
+  }
+}
+
+// ---- What-If Simulator ----
+// Simulates one story's status hypothetically changing (e.g. to Blocked)
+// and shows the before/after readiness impact - see
+// ai_assistant_engine.what_if_status_change() for why this is a
+// status-change simulation rather than a date-based delay (this data
+// model has no real due dates to shift).
+const WHATIF_STATUSES = ["To Do", "In Progress", "Blocked", "Ready for Testing", "UAT Ready", "Done"];
+
+function openWhatIfForm() {
+  emptyState.style.display = 'none';
+  const el = document.createElement('div');
+  el.className = 'whatif-form';
+  el.innerHTML = `
+    <div class="meta">What-If Simulator</div>
+    <div class="row">
+      <input id="wfKey" placeholder="Jira key, e.g. SCRUM-125">
+      <select id="wfStatus">${WHATIF_STATUSES.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+    </div>
+    <button id="wfRunBtn">Run Simulation</button>`;
+  messagesEl.appendChild(el);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  document.getElementById('wfStatus').value = 'Blocked';
+  const runBtn = document.getElementById('wfRunBtn');
+  runBtn.addEventListener('click', () => {
+    const jiraKey = document.getElementById('wfKey').value.trim();
+    const newStatus = document.getElementById('wfStatus').value;
+    if (!jiraKey) return;
+    runWhatIf(jiraKey, newStatus, runBtn);
+  });
+  document.getElementById('wfKey').addEventListener('keydown', e => { if (e.key === 'Enter') runBtn.click(); });
+}
+
+const VERDICT_COLOR_WF = {"Ready": "#34d399", "Ready with Caution": "#fbbf24", "Not Ready": "#fb7185"};
+
+async function runWhatIf(jiraKey, newStatus, runBtn) {
+  runBtn.disabled = true;
+  runBtn.textContent = 'Running...';
+  const typingEl = addTypingIndicator();
+  try {
+    const res = await fetch('/api/what_if', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({sprint: sprintSel.value, jira_key: jiraKey, new_status: newStatus}),
+    });
+    const data = await res.json();
+    typingEl.remove();
+    if (data.error) { addAssistantMessage('Error: ' + data.error, 'rule-based'); return; }
+    const beforeColor = VERDICT_COLOR_WF[data.before.readiness_verdict] || '#999';
+    const afterColor = VERDICT_COLOR_WF[data.after.readiness_verdict] || '#999';
+    const el = document.createElement('div');
+    el.className = 'whatif-result';
+    el.innerHTML = `
+      <div class="meta" style="font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">
+        ${AVATAR_SVG}Sam &middot; What-If: ${data.jira_key} &rarr; ${data.new_status}
+        <span class="source-badge ${data.source === 'ai' ? 'ai' : 'rule-based'}">${data.source === 'ai' ? 'AI-generated' : 'Rule-based (no AI key/network)'}</span>
+      </div>
+      <div style="font-size:13px;color:var(--text);font-weight:600;margin-bottom:2px;">${data.jira_key} - ${data.title || ''}</div>
+      <div class="whatif-detail">Currently: <strong>${data.old_status}</strong> &rarr; Simulated: <strong>${data.new_status}</strong></div>
+      <div class="whatif-compare">
+        <div class="whatif-box">
+          <div class="wf-label">Before</div>
+          <div class="wf-score" style="color:${beforeColor}">${data.before.readiness_score}/100</div>
+          <div class="wf-verdict" style="color:${beforeColor}">${data.before.readiness_verdict}</div>
+        </div>
+        <div class="whatif-arrow">&#8594;</div>
+        <div class="whatif-box">
+          <div class="wf-label">After</div>
+          <div class="wf-score" style="color:${afterColor}">${data.after.readiness_score}/100</div>
+          <div class="wf-verdict" style="color:${afterColor}">${data.after.readiness_verdict}</div>
+        </div>
+      </div>
+      <div class="whatif-detail">${data.newly_cascading_blockers.length ? `Newly cascading blocker(s): <strong>${data.newly_cascading_blockers.join(', ')}</strong>` : 'No new cascading blockers.'}</div>
+      <div class="whatif-detail">${data.newly_unmet_dependencies.length ? `Newly unmet dependency: <strong>${data.newly_unmet_dependencies.join(', ')}</strong>` : 'No new unmet dependencies.'}</div>
+      <div class="whatif-detail">${data.dependents.length ? `Directly downstream: <strong>${data.dependents.join(', ')}</strong>` : 'No other story directly depends on this one.'}</div>
+      <div style="font-size:13px;line-height:1.6;color:#cbd5e1;margin-top:10px;">${data.narrative}</div>`;
+    messagesEl.appendChild(el);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  } catch (e) {
+    typingEl.remove();
+    addAssistantMessage('Could not reach the assistant server. Make sure "python assistant_server.py" is running.', 'rule-based');
+  } finally {
+    runBtn.disabled = false;
+    runBtn.textContent = 'Run Simulation';
+  }
+}
+
+document.getElementById('whatIfBtn').addEventListener('click', openWhatIfForm);
+
+sendBtn.addEventListener('click', () => ask(input.value));
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input.value); } });
+document.querySelectorAll('.qa-btn[data-q]').forEach(btn => btn.addEventListener('click', () => ask(btn.dataset.q)));
+document.getElementById('draftEmailBtn').addEventListener('click', draftEmail);
+clearChatBtn.addEventListener('click', clearChat);
+sprintSel.addEventListener('change', clearChat);
+
+// If dashboard.html's "Ask Anything" box sent us here with ?q=...&sprint=...,
+// pre-select that sprint and ask the question automatically once the sprint
+// dropdown has finished loading, so the user doesn't have to retype anything.
+const urlParams = new URLSearchParams(window.location.search);
+const prefilledQ = urlParams.get('q');
+const prefilledSprint = urlParams.get('sprint');
+
+loadSprints().then(() => {
+  if (prefilledSprint && [...sprintSel.options].some(o => o.value === prefilledSprint)) {
+    sprintSel.value = prefilledSprint;
+  }
+  if (prefilledQ) ask(prefilledQ);
+});
+</script>
+</body>
+</html>

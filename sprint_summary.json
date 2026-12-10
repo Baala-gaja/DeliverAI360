@@ -1,0 +1,28 @@
+{
+  "project_key": "SCRUM",
+  "sprint": "SCRUM Sprint 1",
+  "model": "claude-sonnet-5",
+  "sprint_summary": "Sprint 1 carries 100 stories worth 528 points across 12 modules, with 45% of the work (Done + In Review + In Progress-near-complete) tracking reasonably but 15% of stories (15 of 100, 88 points) currently Blocked. Progress is real - 16 stories fully Done and 16 more in In Review - but the sprint has structural risk beyond the raw status counts: 5 Blocked stories are actively holding up other work (cascading blockers), and 34 stories carry a dependency that isn't finished yet, meaning their displayed status may be more optimistic than their real completability. Dashboard and Appointment Scheduling are the modules under the most pressure, each with roughly 27-29% of their stories blocked. The single biggest lever for unblocking the sprint is SCRUM-55 and SCRUM-100, which together gate 6 other stories.",
+  "module_summaries": {
+    "Billing": "Largest module by volume (15 stories, 78 points) with zero Blocked stories and steady spread across In Progress/To Do/Done/In Review - healthiest module in the sprint on status alone, though 8 of its 15 stories still carry unresolved dependencies.",
+    "Dashboard": "Second-largest by points (68) and the highest-risk module: 3 of 11 stories Blocked (27%), including SCRUM-100, which alone blocks 3 other stories across modules - this module should be the first place to look for unblockers.",
+    "Login & Auth": "8 stories, 61 points, zero Blocked - in good shape, but half its stories (2 Highest-priority) still need to clear In Progress/In Review before being safely called done.",
+    "Notifications": "11 stories, 53 points, 2 Blocked (18%) including SCRUM-52 which blocks 2 downstream stories - moderate risk, worth a quick check-in.",
+    "Patient Records": "6 stories, 43 points, 1 Blocked - low volume but includes a Highest-priority story, so the single blocker here is worth resolving early.",
+    "Integration API": "5 stories, 36 points, zero Blocked - smallest module, tracking cleanly.",
+    "Appointment Scheduling": "7 stories, 36 points, 2 Blocked (29%, tied for the highest blocked ratio in the sprint) - includes SCRUM-55, the single highest-impact cascading blocker in the entire backlog (blocks 3 stories).",
+    "Payments": "9 stories, 34 points, 2 Blocked (22%) - a Highest-priority story (SCRUM-54) is among them, so this module carries priority-weighted risk despite modest size.",
+    "File Upload": "9 stories, 33 points, 2 Blocked (22%) - two Highest-priority stories in the mix, worth monitoring alongside Payments.",
+    "Search": "7 stories, 31 points, 2 Blocked (29%, tied highest blocked ratio) - includes SCRUM-88, a High-priority cascading blocker.",
+    "User Management": "6 stories, 28 points, zero Blocked - tracking cleanly, no immediate concerns.",
+    "Reporting": "6 stories, 27 points, 1 Blocked - also contains SCRUM-9, a data-quality flag (self-referential dependency) rather than a real blocker, but it inflates this module's apparent risk score."
+  },
+  "risk_summary": "The dependency graph surfaces risk that plain status counts hide. Five Blocked stories - SCRUM-55, SCRUM-100, SCRUM-32, SCRUM-52, and SCRUM-88 - are cascading blockers, meaning other stories can't truly be considered on-track until these clear; SCRUM-55 and SCRUM-100 are the highest-leverage fixes, each unblocking 3 downstream stories. Separately, 34 stories that are marked To Do, In Progress, or In Review actually depend on something that isn't Done yet, so their status may overstate real progress - these are worth spot-checking before sprint review. With 67 dependencies crossing module boundaries, most delays will require cross-team coordination rather than a single owner acting alone. One data-quality issue was also caught: SCRUM-9 lists itself as its own dependency, a leftover from the original source data (PROJ-1005) rather than a real circular dependency - it should be cleaned up in Jira so it doesn't distort future automated risk scoring.",
+  "recommendations": [
+    "Prioritize unblocking SCRUM-55 (Appointment Scheduling) and SCRUM-100 (Dashboard) first - together they gate 6 other stories, the highest cascading impact in the backlog.",
+    "Give Dashboard and Appointment Scheduling extra attention this week - both sit at ~27-29% blocked, the highest ratios of any module with meaningful story volume.",
+    "Spot-check the 34 stories with unmet dependencies before sprint review, since their Jira status may look further along than their real dependency chain allows.",
+    "Clean up SCRUM-9's self-referential dependency in Jira (remove the link to itself) so it stops appearing as a false circular-dependency risk in future runs.",
+    "Because 67 dependencies cross module boundaries, flag the Dashboard <-> Appointment Scheduling / Notifications links specifically for a quick cross-team sync before end of sprint."
+  ]
+}

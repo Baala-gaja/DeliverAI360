@@ -1,0 +1,163 @@
+{
+  "source": [
+    "structured_store.json",
+    "risk_report.json",
+    "regression_recommendations.json"
+  ],
+  "project_key": "SCRUM",
+  "sprint": "Multiple Sprints (5)",
+  "readiness_score": 43,
+  "verdict": "Not Ready",
+  "reasoning": "22 of 194 stories are Blocked (11%), 5 of which are actively blocking other stories. 8 stories (4%) have a dependency that isn't Done yet, so their status may be optimistic. 5 Highest-priority stories are currently Blocked or have unmet dependencies - these are the biggest risk to a clean deployment.",
+  "score_breakdown": {
+    "starting_score": 100,
+    "deductions": {
+      "blocked_work": 5.7,
+      "cascading_blockers": 30,
+      "unmet_dependencies": 1.2,
+      "critical_priority_at_risk": 20
+    },
+    "total_deduction": 56.9,
+    "final_score": 43
+  },
+  "modules": {
+    "Data Pipeline": {
+      "score": 43,
+      "verdict": "Not Ready",
+      "blocked_count": 4,
+      "story_count": 18,
+      "cascading_blockers_in_module": 2,
+      "critical_priority_at_risk": 2,
+      "regression_priority": "High"
+    },
+    "Backend": {
+      "score": 49,
+      "verdict": "Not Ready",
+      "blocked_count": 7,
+      "story_count": 74,
+      "cascading_blockers_in_module": 2,
+      "critical_priority_at_risk": 2,
+      "regression_priority": "High"
+    },
+    "QA": {
+      "score": 64,
+      "verdict": "Ready with Caution",
+      "blocked_count": 3,
+      "story_count": 20,
+      "cascading_blockers_in_module": 1,
+      "critical_priority_at_risk": 1,
+      "regression_priority": "High"
+    },
+    "Dashboard": {
+      "score": 84,
+      "verdict": "Ready",
+      "blocked_count": 3,
+      "story_count": 24,
+      "cascading_blockers_in_module": 0,
+      "critical_priority_at_risk": 0,
+      "regression_priority": "High"
+    },
+    "LLM Integration": {
+      "score": 85,
+      "verdict": "Ready",
+      "blocked_count": 2,
+      "story_count": 21,
+      "cascading_blockers_in_module": 0,
+      "critical_priority_at_risk": 0,
+      "regression_priority": "High"
+    },
+    "DevOps": {
+      "score": 87,
+      "verdict": "Ready",
+      "blocked_count": 1,
+      "story_count": 19,
+      "cascading_blockers_in_module": 0,
+      "critical_priority_at_risk": 0,
+      "regression_priority": "High"
+    },
+    "Reporting": {
+      "score": 89,
+      "verdict": "Ready",
+      "blocked_count": 2,
+      "story_count": 18,
+      "cascading_blockers_in_module": 0,
+      "critical_priority_at_risk": 0,
+      "regression_priority": "Medium"
+    }
+  },
+  "must_fix_before_deploy": [
+    {
+      "priority": 1,
+      "action": "Unblock SCRUM-232 (Data Pipeline) - currently blocking 2 other stories",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-232",
+      "jira_key": "SCRUM-232"
+    },
+    {
+      "priority": 1,
+      "action": "Unblock SCRUM-233 (Backend) - currently blocking 2 other stories",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-233",
+      "jira_key": "SCRUM-233"
+    },
+    {
+      "priority": 1,
+      "action": "Unblock SCRUM-227 (Data Pipeline) - currently blocking 1 other story",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-227",
+      "jira_key": "SCRUM-227"
+    },
+    {
+      "priority": 1,
+      "action": "Unblock SCRUM-264 (QA) - currently blocking 1 other story",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-264",
+      "jira_key": "SCRUM-264"
+    },
+    {
+      "priority": 1,
+      "action": "Unblock SCRUM-276 (Backend) - currently blocking 1 other story",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-276",
+      "jira_key": "SCRUM-276"
+    },
+    {
+      "priority": 2,
+      "action": "Resolve SCRUM-227 (Data Pipeline, Highest priority, Blocked) before deploy",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-227",
+      "jira_key": "SCRUM-227"
+    },
+    {
+      "priority": 2,
+      "action": "Resolve SCRUM-232 (Data Pipeline, Highest priority, Blocked) before deploy",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-232",
+      "jira_key": "SCRUM-232"
+    },
+    {
+      "priority": 2,
+      "action": "Resolve SCRUM-233 (Backend, Highest priority, Blocked) before deploy",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-233",
+      "jira_key": "SCRUM-233"
+    },
+    {
+      "priority": 2,
+      "action": "Resolve SCRUM-264 (QA, Highest priority, Blocked) before deploy",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-264",
+      "jira_key": "SCRUM-264"
+    },
+    {
+      "priority": 2,
+      "action": "Resolve SCRUM-276 (Backend, Highest priority, Blocked) before deploy",
+      "web_url": "https://baala-deliverai.atlassian.net/browse/SCRUM-276",
+      "jira_key": "SCRUM-276"
+    },
+    {
+      "priority": 3,
+      "action": "Run regression testing on: Data Pipeline, Backend, QA, Dashboard, LLM Integration, DevOps before release",
+      "web_url": null,
+      "jira_key": null
+    }
+  ],
+  "critical_story_keys": [
+    "SCRUM-227",
+    "SCRUM-232",
+    "SCRUM-233",
+    "SCRUM-264",
+    "SCRUM-276"
+  ]
+}

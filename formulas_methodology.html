@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DeliverAI 360 - Formulas &amp; Methodology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+
+  :root {
+    --status-done:#34d399; --status-inprogress:#fbbf24; --status-inreview:#38bdf8;
+    --status-blocked:#fb7185; --status-todo:#7dd3fc;
+    --status-readyfortesting:#c084fc; --status-uatready:#2dd4bf;
+    --priority-highest:#f43f5e; --priority-high:#fb923c; --priority-medium:#facc15; --priority-low:#4ade80;
+    --risk-high:#dc2626; --risk-medium:#d97706; --risk-low:#16a34a;
+    --accent1:#1d4ed8; --accent2:#16a34a; --bg:#f4f5f7; --card:#ffffff; --text:#15171c; --muted:#70747e; --border:#e4e5ea;
+    --sidebar-bg:#111318; --sidebar-text:#9a9ea8; --sidebar-hover:#1a1d24;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:'Space Grotesk',sans-serif; margin:0; background:var(--bg); color:var(--text); }
+  .app-shell { display:flex; align-items:stretch; min-height:100vh; }
+  .sidebar { width:216px; flex-shrink:0; background:var(--sidebar-bg); padding:24px 16px; display:flex; flex-direction:column; }
+  .sidebar .brand-name { font-size:16px; font-weight:700; color:#fff; }
+  .sidebar .brand-tag { font-size:10.5px; color:#7a7f8a; margin:2px 0 28px; }
+  .sidebar nav { display:flex; flex-direction:column; gap:4px; }
+  .sidebar nav a { display:block; font-size:13px; color:var(--sidebar-text); text-decoration:none; padding:10px 12px; border-radius:8px; font-weight:500; }
+  .sidebar nav a:hover { background:var(--sidebar-hover); color:#fff; }
+  .sidebar nav a.active { background:var(--accent1); color:#fff; }
+  .sidebar .foot { margin-top:auto; font-size:11px; color:#5b5f68; padding-top:20px; }
+  .page { flex:1; min-width:0; }
+  header { background:var(--card); border-bottom:1px solid var(--border); padding:22px 32px; }
+  header h1 { margin:0; font-size:22px; font-weight:700; color:var(--text); }
+  header p { margin:6px 0 0; opacity:1; font-size:13px; color:var(--muted); }
+  .header-controls { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+  .header-controls select { padding:9px 14px; border-radius:8px; border:1px solid #dde0e6; font-size:13px; font-weight:600; font-family:inherit; background:#f4f5f7; color:var(--text); transition:background .15s, border-color .15s; }
+  .header-controls select:hover { background:#eceef2; border-color:#cbd0d9; }
+  .refresh-btn { display:flex; align-items:center; gap:7px; padding:9px 16px; border-radius:8px; border:1px solid #dde0e6; font-size:13px; font-weight:600; font-family:inherit; background:#f4f5f7; color:var(--text); cursor:pointer; transition:background .15s, border-color .15s; text-decoration:none; }
+  .refresh-btn:hover { background:#eceef2; border-color:#cbd0d9; }
+  .refresh-btn .spin { display:inline-block; }
+  .refresh-btn.spinning .spin { animation:spin .6s linear; }
+  @keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  #lastRefreshed { font-size:11.5px; color:var(--muted); }
+  .wrap { padding:28px 32px; max-width:1320px; margin:0 auto; }
+  .sample-banner { background:#fff7e6; border:1px solid #fcd97a; border-radius:12px; padding:14px 20px; margin-bottom:22px; font-size:13px; color:#8a5a00; display:none; align-items:center; gap:10px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
+  .card .num { font-size:26px; font-weight:700; color:var(--accent1); }
+  .card .label { font-size:11.5px; color:var(--muted); margin-top:4px; font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+  .card.clickable { cursor:pointer; transition:transform .12s ease, border-color .12s ease; }
+  .card.clickable:hover { transform:translateY(-2px); border-color:#c7c9d1; }
+  .card.clickable:active { transform:translateY(0); }
+  .card.clickable .label::after { content:" \2197"; font-size:11px; color:var(--accent1); opacity:.8; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; align-items:stretch; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; align-items:stretch; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+  .panel h2 { font-size:15px; margin:0 0 14px; font-weight:700; color:var(--text); }
+  .panel h3 { font-size:12.5px; margin:0 0 10px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); color:var(--text); }
+  th { color:var(--muted); font-weight:600; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; }
+  .badge { padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; color:#0b1120; display:inline-block; }
+  .row-actions { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+  select,input { padding:8px 12px; border-radius:8px; border:1px solid var(--border); font-size:13px; font-family:inherit; background:#fff; color:var(--text); }
+  .riskbar { height:8px; border-radius:4px; background:#eceef1; overflow:hidden; width:60px; display:inline-block; vertical-align:middle; margin-right:6px; }
+  .riskbar>div { height:100%; }
+  a.link { color:var(--accent1); text-decoration:none; font-size:12px; font-weight:600; }
+  .gauge-wrap { text-align:center; padding:12px 0; }
+  .gauge-score { font-size:52px; font-weight:700; }
+  .gauge-verdict { display:inline-block; margin-top:10px; padding:6px 18px; border-radius:20px; font-weight:700; font-size:13px; color:#0b1120; }
+  .deduct-label { font-size:11px; color:var(--muted); margin:12px 0 6px; font-weight:700; letter-spacing:.04em; }
+  .deduction-row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .deduct-reason { font-size:11.5px; color:var(--muted); margin-top:12px; line-height:1.5; }
+  .checklist { list-style:none; padding:0; margin:0; }
+  .checklist li { padding:9px 0; border-bottom:1px solid var(--border); font-size:13px; display:flex; gap:12px; align-items:flex-start; color:var(--text); }
+  .checklist .prio { flex-shrink:0; width:24px; height:24px; border-radius:50%; background:var(--accent1); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .checklist .empty, .table-empty { color:var(--muted); font-size:13px; padding:10px 0; }
+  .ai-summary { background:#eef4ff; border:1px solid #cddcfb; border-radius:12px; padding:16px 20px; margin-bottom:0; }
+  .ai-summary h2 { font-size:14px; margin:0 0 10px; color:var(--accent1); display:flex; align-items:center; gap:8px; font-weight:700; }
+  .ai-summary p { margin:0; font-size:13px; line-height:1.65; color:#334; }
+  .reasoning-cell { font-size:12px; color:var(--muted); }
+  .module-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
+  .module-card { background:#fafafa; border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .module-card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .module-name { font-size:13px; font-weight:700; color:var(--text); }
+  .module-score { font-size:20px; font-weight:700; }
+  .module-verdict { margin-bottom:8px; }
+  .module-stats { font-size:11px; color:var(--muted); margin-bottom:8px; }
+  .module-blurb { margin:0; font-size:12px; line-height:1.55; color:#4b4f58; }
+  .formula-section { margin-bottom:20px; }
+  .formula-section:last-child { margin-bottom:0; }
+  .formula-section h3 { font-size:13px; margin:0 0 8px; color:var(--accent2); font-weight:700; text-transform:none; letter-spacing:0; }
+  .formula-consts { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .formula-const { background:#fafafa; border:1px solid var(--border); border-radius:8px; padding:5px 10px; font-size:11.5px; color:var(--accent1); font-family:monospace; }
+  .formula-list { margin:0; padding-left:20px; }
+  .formula-list li { font-size:13px; line-height:1.65; color:#333; padding:4px 0; }
+  .formula-note { font-size:11.5px; color:var(--muted); line-height:1.6; margin:12px 0 0; }
+  .readiness-split { display:flex; height:34px; border-radius:10px; overflow:hidden; margin-bottom:10px; border:1px solid var(--border); }
+  .readiness-split .seg { display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#0b1120; transition:width .3s; }
+  .readiness-split .seg.ready, .readiness-split .seg.completed { background:var(--status-done); }
+  .readiness-split .seg.not-ready { background:var(--status-blocked); }
+  /* "Remaining" renamed to "In Progress" everywhere it's shown - a light,
+     non-alarming orange instead of red, since it just means "not Done
+     yet", not a problem in itself. */
+  .readiness-split .seg.remaining { background:#ffbf78; }
+
+  /* ---- Compact card variant (Sprint Overview, Priority, Bugs/Subtasks) ---- */
+  .cards.compact { grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:8px; margin-bottom:14px; }
+  .cards.compact .card { padding:8px 10px; border-radius:9px; }
+  .cards.compact .card .num { font-size:16px; }
+  .cards.compact .card .label { font-size:8.8px; margin-top:2px; }
+  .cards.compact.subgroup { margin-bottom:0; }
+  .overview-divider { border:none; border-top:1px solid var(--border); margin:2px 0 14px; }
+
+  /* ---- Refresh button, moved to the right, light-green accent ---- */
+  .refresh-btn.accent-green { background:#e3f9ec; border-color:#8fe0b2; color:#0f7a42; }
+  .refresh-btn.accent-green:hover { background:#cff3dc; border-color:#6fd39c; }
+
+  /* ---- Current-sprint badge, next to the sprint selector ---- */
+  .current-sprint-badge { display:inline-flex; align-items:center; gap:5px; background:#e0f2fe; color:#075985; border:1px solid #93d3f7; padding:5px 12px; border-radius:20px; font-size:11.5px; font-weight:700; }
+  .current-sprint-badge .dot { width:6px; height:6px; border-radius:50%; background:#0ea5e9; display:inline-block; }
+
+  /* ---- Compact "New Since Last Refresh" badge + dropdown, top-right ---- */
+  .new-since-wrap { position:relative; margin-left:auto; }
+  .new-since-badge { display:flex; align-items:center; gap:7px; padding:9px 14px; border-radius:8px; border:1px solid var(--border); background:#fff; font-size:12px; font-weight:600; color:var(--text); cursor:pointer; white-space:nowrap; }
+  .new-since-badge .count-pill { background:var(--accent1); color:#fff; border-radius:20px; padding:1px 8px; font-size:11px; font-weight:700; }
+  .new-since-badge.has-news { border-color:#93d3f7; background:#eef8ff; }
+  .new-since-dropdown { display:none; position:absolute; top:calc(100% + 8px); right:0; width:560px; max-width:80vw; max-height:380px; overflow:auto; background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(20,22,30,.16); padding:16px; z-index:30; }
+  .new-since-wrap.open .new-since-dropdown { display:block; }
+
+  /* ---- Must Fix Before Deploy: single aggregate metric (compact - see
+       .compact-panel below) ---- */
+  .single-metric { text-align:center; padding:4px 0 0; }
+  .single-metric .num { font-size:34px; font-weight:700; color:var(--accent1); line-height:1; }
+  .single-metric .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-top:6px; font-weight:600; }
+  .single-metric-breakdown { display:flex; justify-content:center; gap:16px; margin-top:10px; font-size:11.5px; color:var(--muted); }
+  .single-metric-breakdown strong { color:var(--text); }
+  .compact-panel { padding:16px 20px; }
+  .compact-panel h2 { margin-bottom:4px; }
+
+  /* ---- Closed-sprint rollover line at the bottom of Sprint Summary ---- */
+  .closed-status-line { margin-top:14px; padding-top:14px; border-top:1px solid #cddcfb; font-size:13px; color:#334; line-height:1.6; }
+  .closed-status-line .cs-label { font-weight:700; color:var(--accent1); margin-right:6px; }
+
+  /* ---- Sprint Summary as bullets (instead of one paragraph) ---- */
+  .summary-bullets { margin:0; padding-left:20px; }
+  .summary-bullets li { font-size:13px; line-height:1.6; color:#334; margin-bottom:6px; }
+  .summary-bullets li:last-child { margin-bottom:0; }
+
+  /* ---- Slim meta line (auto-refresh / built-at / New Since Last
+       Refresh) - tucked below the main header controls instead of
+       crowding the primary action row. ---- */
+  .header-meta { display:flex; align-items:center; gap:14px; margin-top:6px; font-size:11px; color:var(--muted); flex-wrap:wrap; }
+  .header-meta #lastRefreshed, .header-meta #autoPollNote { font-size:11px; color:var(--muted); }
+  .header-meta .new-since-wrap { margin-left:auto; }
+
+  /* ---- Overall/Sprint Progress row - label, bar, and stats all sit
+       on one line (see item 7 of the dashboard rework). The Refresh
+       button now lives in the top header-controls row, next to Scrum
+       AI Assistant, so it shares that row's height and sits above the
+       New Since Last Refresh badge. ---- */
+  #progressAskRow { align-items:center; gap:14px; margin-top:10px; }
+  .mini-progress { flex:1; min-width:0; display:flex; align-items:center; gap:10px; }
+  .mini-progress-label { font-size:12px; font-weight:700; color:var(--text); margin-bottom:0; white-space:nowrap; flex-shrink:0; }
+  .mini-progress .readiness-split { height:24px; margin-bottom:0; flex:1; min-width:120px; max-width:360px; }
+  .mini-progress .formula-note { margin:0; white-space:nowrap; flex-shrink:0; font-size:11px; }
+
+  /* ---- AI Recommendations (below Deployment Readiness) - only shown
+       when the readiness verdict is Not Ready ("Red"), reusing the
+       already-computed Must Fix Before Deploy action items so the
+       suggestions always match the numbers elsewhere on the page. ---- */
+  .ai-recommend { margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
+  .ai-recommend h3 { font-size:11.5px; color:var(--risk-high); text-transform:uppercase; letter-spacing:.04em; margin:0 0 8px; font-weight:700; }
+  .ai-recommend ul { margin:0; padding-left:18px; }
+  .ai-recommend li { font-size:13px; line-height:1.6; color:var(--text); margin-bottom:6px; }
+  .ai-recommend li:last-child { margin-bottom:0; }
+
+  /* ---- Bugs & Subtasks (left) / Regression Test Order (right) - split
+       into two exactly equal-width, equal-height halves; Regression Test
+       Order still gets an accent border to signal it's the more
+       release-critical of the two, without unbalancing the layout. ---- */
+  .grid-lower { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; align-items:stretch; }
+  .panel-emphasis { border-left:4px solid var(--accent1); }
+  .panel-emphasis h2 { color:var(--accent1); }
+
+  /* ---- Clickable Key/Title cells straight to Jira (replaces the old
+       separate "Open" column everywhere a table has one) ---- */
+  .link-cell { color:var(--text); text-decoration:none; }
+  .link-cell:hover { color:var(--accent1); text-decoration:underline; }
+
+  /* ---- Scrum AI Assistant / Ask buttons - light, transparent
+       pastel-blue instead of a solid saturated blue block, so they read
+       as part of the same soft palette as the refresh/select controls
+       while still being tinted blue to signal "AI action". Darkened one
+       notch from the first pastel pass (which read as too washed-out/
+       barely tinted) so the blue tint is clearly visible at a glance.
+       Declared after .refresh-btn/.refresh-btn:hover so it wins on
+       equal specificity without needing !important. ---- */
+  .ai-action-btn { border-color:#a8bdf0; background:#dbe4ff; color:var(--accent1); }
+  .ai-action-btn:hover { background:#c7d6fb; border-color:#8fa8e8; }
+
+</style>
+</head>
+<body>
+<div class="app-shell"><div class="sidebar">
+  <div class="brand-name">DeliverAI 360</div>
+  <div class="brand-tag">AI Scrum Master</div>
+  <nav>
+    <a class="" href="dashboard.html">Sprint Dashboard</a>
+    <a class="" href="dashboard_details.html">Full Backlog</a>
+    <a class="active" href="formulas_methodology.html">Formulas &amp; Methodology</a>
+    <a class="" href="http://127.0.0.1:5050/" target="_blank">Scrum AI Assistant &#8599;</a>
+  </nav>
+  <div class="foot">DeliverAI 360</div>
+</div><div class="page">
+<header>
+  <h1>DeliverAI 360 - Formulas &amp; Methodology</h1>
+  <p id="subtitle"></p>
+  <div class="header-controls">
+    <a class="refresh-btn" href="dashboard.html" target="_blank">&#8592; Back to Dashboard</a>
+  </div>
+</header>
+<div class="wrap">
+  <div class="panel" style="margin-top:0;">
+    <p style="font-size:13px;color:var(--muted);margin:0 0 16px;">
+      Same for every sprint - this is the exact math behind every number, summary, and chart on the dashboard,
+      pulled directly from the pipeline's source code so it can't drift out of sync with what's actually calculated.
+    </p>
+    <div id="formulasBody"></div>
+  </div>
+</div>
+</div></div>
+<script>
+const DATA = {"project_key": "SCRUM", "formulas": {"grouping": {"title": "Grouping Engine (grouped_backlog.json)", "items": ["Points by module/priority = sum of story_points for all stories in that group (blank/null points count as 0).", "Priority order shown everywhere = Highest, High, Medium, Low.", "At-risk modules = modules ranked by (blocked_count / story_count) descending - the module with the highest share of its own stories Blocked is the most at-risk."]}, "risk": {"title": "Risk & Dependency Detection (risk_report.json)", "priority_weight": {"Highest": 3, "High": 2, "Medium": 1, "Low": 0}, "not_done_statuses": ["Blocked", "In Progress", "In Review", "To Do"], "items": ["Cascading blocker = a story with status = Blocked that at least one other story depends on. blocks_count = how many other stories depend on it.", "Unmet dependency = a story that is not yet Done AND has at least one dependency that is also not Done yet - its Jira status may look further along than it really is.", "Circular dependency = a cycle in the depends-on graph (A depends on B depends on ... depends on A), found via depth-first search. A story listed as depending on itself is reported separately as a data-quality note, not a real circular dependency.", "Cross-module dependency = a story that depends on a story owned by a different module (higher coordination risk since it needs two different owners).", "Risk score per story = start at 0, then: +3 if this story's status is Blocked; if status != Done, +2 for every other story that depends on this one and is itself not Done; for each of this story's own dependencies, +2 if that dependency is Blocked else +1 if it's simply not Done; finally add a priority weight (Highest=3, High=2, Medium=1, Low=0). Every story gets a score this way (0 if it has no dependency involvement at all), and is bucketed High/Medium/Low from that score - see the Risk cards section below."]}, "regression": {"title": "Regression Recommendation Engine (regression_recommendations.json)", "changed_statuses": ["Done", "In Review"], "high_priority": ["High", "Highest"], "items": ["\"Changed\" stories = stories whose status is Done or In Review this sprint (their code actually changed, so it's a regression-test candidate).", "Module score = (number of changed stories) + 3 x (number of those changed stories that are Highest/High priority) + 2 x (number of other modules impacted by this module's changes) - the impacted-module bonus only applies if this module actually changed something.", "\"Impacted modules\" = other modules whose stories cross-depend on this module (from the Risk engine's cross-module dependencies) - if this module ships changes, those modules are exposed to regressions even though nobody touched their code directly.", "Regression priority = High if score >= 8, Medium if score >= 4, otherwise Low.", "Suggested test order = sorted by priority (High, Medium, Low) first, then by score descending within each priority tier."]}, "readiness": {"title": "Deployment Readiness Scoring (deployment_readiness.json)", "weights": {"blocked_ratio_weight": 50, "cascading_per_blocker": 6, "cascading_cap": 30, "unmet_dependency_ratio_weight": 30, "critical_story_per_story": 4, "critical_story_cap": 20}, "items": ["Everyone starts at a readiness score of 100 (out of 100), and every risk factor below subtracts points from that starting score - never below 0.", "Blocked work deduction = (blocked stories / total stories) x 50.", "Cascading blockers deduction = (number of cascading blockers) x 6, capped at 30 points total.", "Unmet dependencies deduction = (unmet-dependency stories / total stories) x 30.", "Critical priority at risk deduction = (number of Highest-priority stories that are Blocked or have an unmet dependency) x 4, capped at 20 points total.", "Final readiness score = 100 minus the sum of all four deductions above (rounded, floored at 0).", "Verdict = Ready if score >= 80, Ready with Caution if score >= 50, otherwise Not Ready.", "Per-module score (Module Health Snapshot) uses a similar but separate formula: 100 minus [ (module blocked ratio x 50) + min(module cascading blockers x 10, 30) + min(module critical-priority-at-risk stories x 8, 24) + a regression-priority penalty of 10 (High) / 5 (Medium) / 0 (Low) ].", "An empty sprint (0 stories) is a special case: reported as a neutral 100/100 \"Ready\" instead of dividing by zero.", "Must Fix Before Deploy checklist order: 1) every cascading blocker (unblock it - it's gating the most other work), 2) every critical story (Highest priority, Blocked or unmet dependency), 3) a reminder to regression-test any High-priority-regression modules. The dashboard card group shows just the 3 counts (Cascading Blockers / Critical Stories / Regression Modules) - click any number to open the matching stories/modules in a new tab."]}, "overview_readiness_risk": {"title": "Sprint Overview, Priority, Story Points, Dependencies & Sprint Progress cards (Sprint Readiness % and Risk High/Medium/Low are currently hidden - see the HTML for how to re-enable them)", "ready_statuses": ["Done", "Ready for Testing", "UAT Ready"], "risk_high_min": 7, "risk_medium_min": 4, "items": ["Sprint Overview = raw counts of Total Stories, and one tile per status in the team's workflow (To Do, In Progress, In Review, Blocked, Ready for Testing, UAT Ready, Done) - labeled \"Status: ...\" - for the currently selected sprint.", "Sprint Readiness % (hidden) = Ready stories / Total stories x 100, where \"Ready\" = status in ['Done', 'Ready for Testing', 'UAT Ready'] and \"Not Ready\" = everything else. Not Ready % = 100 - Ready %.", "Risk High/Medium/Low (hidden) = every story is scored with the risk formula above, including stories that score 0 because they have no dependency involvement at all (those count as Low). Bucketed as High if score >= 7, Medium if score >= 4, otherwise Low.", "Priority (High/Medium/Low) = Jira's 4 priority levels folded into 3 buckets: Highest and High both count as \"High\", Medium and Low stay as-is. Each bucket now shows its own status breakdown - e.g. \"High Priority: 45 total - 12 In Progress, 20 Done, 8 To Do, 5 UAT Ready\" - every number (bucket total and each per-status count) opens the matching rows on the details page in a new tab.", "Story Points and Dependencies cards (hidden): Total Story Points = sum of every story's points (blank/null counts as 0); Completed = points for status = Done stories; Remaining = Total - Completed; Velocity = average Completed Story Points across every sprint named as closed. Total Dependencies = total depends-on links across all stories; Unmet Dependencies and Cascading Blockers reuse the Risk & Dependency Detection engine's counts.", "Sprint Progress = Total Stories, Completed Stories (status = Done), Remaining Stories (Total - Completed), Progress % = Completed / Total x 100. Now shown directly below Deployment Readiness."]}, "bugs_subtasks": {"title": "Bugs & Subtasks cards", "subtask_types": ["Sub-Bug", "Development / Code Review", "Test Case Creation", "Test Case Execution", "Test Case Review"], "items": ["Fetched and normalized by fetch_jira_data.py exactly like Stories (issuetype in (Story, Bug, Subtask) in the same JQL query), but kept in separate \"bugs\"/\"subtasks\" lists rather than folded into \"stories\" - so Total Stories and every Story-based formula elsewhere on this page are completely unaffected by Bug/Subtask counts.", "Related Story (Bugs) = the first real Jira Issue Link dependency the Bug has (e.g. \"depends on\" a Story), if any - see extract_dependencies_from_links() in fetch_jira_data.py.", "Parent Story (Subtasks) = the Subtask's real Jira Parent field - always a Story/Bug, never an Epic directly (see derive_epic_and_parent()).", "Bugs: status breakdown = a simple count per distinct status value present. Click any count to open the full ticket list in a new tab.", "Subtasks: grouped into 5 types instead of raw Jira status - Sub-Bug, Development / Code Review, Test Case Creation, Test Case Execution, Test Case Review. \"Sub-Bug\" = a subtask whose parent is a Bug rather than a Story. The other 4 are a deterministic, keyword-based read of each subtask's title (checked in this order: Test Case Review -> Development/Code Review -> Test Case Execution -> Test Case Creation), since this dataset has no dedicated Jira \"type\" field on subtasks - see classify_subtask_type() in build_dashboard.py. Click any type's count to open just those subtasks in a new tab."]}, "epic_health": {"title": "Epic Health Snapshot & Epic Status Breakdown chart (module = epic-level grouping)", "items": ["\"Epic\" here reuses the same module/feature-area grouping as everywhere else on this page (Data Pipeline, Billing, ...) - the level above an individual sprint, since an epic's stories can span many sprints.", "Each epic's card shows two counts side by side: \"This sprint\" (the epic's stories that landed in the currently selected sprint, and how many of those are Blocked - same numbers the old Module Health Snapshot showed) and \"Epic level\" (that same epic's stories across every sprint combined, real + sample, and how many of those are Blocked overall).", "The score/verdict badge on each card is still the per-module Deployment Readiness score described above, for the currently selected sprint's slice of that epic.", "Epic Status Breakdown bar graph = for the currently selected sprint, each epic's stories bucketed into 4 colors - To Do (orange), In Progress (yellow, folds in In Review/Ready for Testing/UAT Ready), Blocked (red), Done (green) - with the count labeled on each segment. Epics are listed in the same order in both the bar graph and the Epic Health Snapshot cards below it (worst readiness-score-first)."]}, "narrative": {"title": "Sprint Summary", "items": ["The Sprint Summary panel tries the real Claude API first (genuinely AI-written prose from that sprint's own grouped/risk/regression/readiness numbers), and automatically falls back to deterministic, rule-based text if no API key or network access is available (e.g. a personal laptop vs. a work VDI that allows outbound API calls) - either way the panel is never blank and the numbers it references always match the rest of the page, since both paths are built from the same already-computed data. The small badge next to \"Sprint Summary\" shows which one produced the text you're reading: AI-generated (Claude) or Rule-based (no AI key/network).", "The rule-based fallback specifically: story/point/module counts, Done+In Review %, Blocked count, the single biggest cascading blocker (if any), unmet-dependency count, and the top at-risk module(s) by blocked ratio.", "Behind the scenes, the same generation step also produces a risk narrative and a ranked list of recommendations (module_summaries / risk_summary / recommendations, saved in sprint_summary.json) - these are no longer shown as separate panels on this page, but remain available in the data for other tooling to use."]}}, "built_at": "2026-07-15 12:39 UTC"};
+document.getElementById('subtitle').textContent =
+  `${DATA.project_key} - built ${DATA.built_at}`;
+
+function renderFormulas() {
+  const F = DATA.formulas;
+  if (!F) return;
+  const sectionKeys = ['grouping', 'risk', 'regression', 'readiness', 'overview_readiness_risk', 'bugs_subtasks', 'epic_health', 'narrative'];
+  document.getElementById('formulasBody').innerHTML = sectionKeys.map(key => {
+    const sec = F[key];
+    if (!sec) return '';
+    const constEntries = Object.entries(sec).filter(([k]) => k !== 'title' && k !== 'items');
+    const constsHtml = constEntries.map(([k, v]) => {
+      const label = k.replaceAll('_', ' ');
+      let val;
+      if (Array.isArray(v)) val = v.join(', ');
+      else if (typeof v === 'object') val = Object.entries(v).map(([a, b]) => `${a}=${b}`).join(', ');
+      else val = v;
+      return `<span class="formula-const">${label}: ${val}</span>`;
+    }).join('');
+    return `
+      <div class="formula-section">
+        <h3>${sec.title}</h3>
+        ${constsHtml ? `<div class="formula-consts">${constsHtml}</div>` : ''}
+        <ul class="formula-list">${sec.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>`;
+  }).join('');
+}
+renderFormulas();
+</script>
+</body>
+</html>
